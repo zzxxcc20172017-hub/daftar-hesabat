@@ -1,0 +1,67 @@
+# نشر مجاني على Render: New > Blueprint > اختر هذا المستودع
+# القيم المعلّمة sync: false يطلبها Render منك عند أول نشر.
+services:
+  - type: web
+    name: daftar-hesabat
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "دفتر حسابات"
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        sync: false            # مثل https://daftar-hesabat.onrender.com
+      - key: APP_LOCALE
+        value: ar
+      - key: APP_TIMEZONE
+        value: Asia/Riyadh
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        sync: false            # من Supabase: Connect > Session pooler
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_DATABASE
+        value: postgres
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SEARCH_PATH
+        value: daftar
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: TRIAL_DAYS
+        value: "14"
+      # اختيارية: تُضاف لاحقاً لتفعيل جوجل وفيسبوك والبريد
+      - key: GOOGLE_WEB_CLIENT_ID
+        sync: false
+      - key: FACEBOOK_APP_ID
+        sync: false
+      - key: FACEBOOK_APP_SECRET
+        sync: false
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
