@@ -11,23 +11,24 @@ services:
       - key: APP_NAME
         value: "دفتر حسابات"
       - key: APP_KEY
-        sync: false
+        generateValue: true     # يولّده Render تلقائياً
       - key: APP_URL
-        sync: false            # مثل https://daftar-hesabat.onrender.com
+        value: https://daftar-hesabat.onrender.com   # غيّره إن أعطاك Render رابطاً مختلفاً
       - key: APP_LOCALE
         value: ar
       - key: APP_TIMEZONE
         value: Asia/Riyadh
       - key: DB_CONNECTION
         value: pgsql
-      - key: DB_HOST
-        sync: false            # من Supabase: Connect > Session pooler
+      # عنوان قاعدة البيانات يُكتشف تلقائياً من هذه القائمة (اترك DB_HOST فارغاً)
+      - key: DB_HOST_CANDIDATES
+        value: "aws-1-eu-central-1.pooler.supabase.com aws-0-eu-central-1.pooler.supabase.com"
       - key: DB_PORT
         value: "5432"
       - key: DB_DATABASE
         value: postgres
       - key: DB_USERNAME
-        sync: false
+        value: daftar_app.aisyyhiibpshrhhljzxz
       - key: DB_PASSWORD
         sync: false
       - key: DB_SEARCH_PATH
@@ -41,27 +42,14 @@ services:
       - key: QUEUE_CONNECTION
         value: sync
       - key: SUPER_ADMIN_EMAIL
-        sync: false
+        value: anwarahmedalfakih@gmail.com
       - key: SUPER_ADMIN_PASSWORD
-        sync: false
+        generateValue: true     # تجده في Render > Environment
       - key: TRIAL_DAYS
         value: "14"
-      # اختيارية: تُضاف لاحقاً لتفعيل جوجل وفيسبوك والبريد
-      - key: GOOGLE_WEB_CLIENT_ID
-        sync: false
-      - key: FACEBOOK_APP_ID
-        sync: false
-      - key: FACEBOOK_APP_SECRET
-        sync: false
       - key: MAIL_MAILER
         value: smtp
       - key: MAIL_HOST
         value: smtp.gmail.com
       - key: MAIL_PORT
         value: "587"
-      - key: MAIL_USERNAME
-        sync: false
-      - key: MAIL_PASSWORD
-        sync: false
-      - key: MAIL_FROM_ADDRESS
-        sync: false
